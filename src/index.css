@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  /* palette lifted from the reference design system */
+  --color-ink: #0a0a0a;
+  --color-ink-2: #6b6b6b;
+  --color-ink-3: #a1a1a1;
+  --color-paper: #ffffff;
+  --color-paper-2: #f5f5f5;
+  --color-paper-3: #ececec;
+  --color-coal: #111111;
+  --color-coal-2: #1a1a1a;
+  --color-faint: #e3e3e3;
+  --color-line: #0a0a0a1a;
+  --color-line-2: #0a0a0a0f;
+  --color-line-inverse: #ffffff24;
+
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --text-h1: clamp(2.1rem, 1.35rem + 2.9vw, 3.6rem);
+  --text-h2: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+  --text-h3: clamp(1.125rem, 0.95rem + 0.7vw, 1.375rem);
+  --text-data: clamp(2.5rem, 1.7rem + 3.4vw, 4rem);
+  --text-eyebrow: 0.8125rem;
+
+  --ease-swift: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: #0a0a0a;
+    color: #fff;
+  }
+}
+
+/* ---- scroll reveal ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.9s var(--ease-swift),
+    transform 0.9s var(--ease-swift);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---- keyframes echoing the reference page ---- */
+@keyframes fade-soft {
+  0% {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fade-soft {
+  animation: fade-soft 0.6s var(--ease-swift) both;
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+.float-soft {
+  animation: float-soft 5.5s ease-in-out infinite;
+}
+
+@keyframes scan-beam {
+  0% {
+    top: -18%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    top: 104%;
+    opacity: 0;
+  }
+}
+.scan-beam {
+  animation: scan-beam 4.2s var(--ease-swift) infinite;
+}
+
+@keyframes hero-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-rise {
+  animation: hero-rise 1s var(--ease-swift) both;
+}
